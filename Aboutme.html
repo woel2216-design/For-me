@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocate Adarsh Kumar Pandey | Hardoi</title>
+    <style>
+        :root {
+            --primary-navy: #1a2639;
+            --secondary-navy: #2c3e50;
+            --accent-gold: #c59d5f;
+            --whatsapp-green: #25D366;
+            --light-bg: #f8f9fa;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text-dark); line-height: 1.6; background-color: var(--white); }
+        h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--primary-navy); }
+        a { text-decoration: none; color: inherit; }
+
+        header { background-color: var(--primary-navy); color: var(--white); padding: 1rem 5%; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .logo { font-family: Georgia, serif; font-size: 1.2rem; font-weight: bold; color: var(--accent-gold); }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--white); font-size: 0.95rem; }
+        nav a:hover { color: var(--accent-gold); }
+
+        .hero { background-color: var(--primary-navy); color: var(--white); text-align: center; padding: 5rem 1.5rem; border-bottom: 4px solid var(--accent-gold); }
+        .hero h1 { color: var(--white); font-size: 2.5rem; margin-bottom: 0.4rem; }
+        .hero .hindi-name { color: #e0e0e0; font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .hero .subtitle { color: var(--accent-gold); font-size: 1.1rem; font-weight: 500; margin-bottom: 1.2rem; }
+        .hero p { max-width: 700px; margin: 0 auto 2rem auto; color: #e0e0e0; }
+        .hero-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn { display: inline-block; background-color: var(--accent-gold); color: var(--primary-navy); padding: 0.85rem 1.8rem; font-weight: bold; border-radius: 4px; }
+        .btn-outline { display: inline-block; border: 2px solid var(--accent-gold); color: var(--white); padding: 0.75rem 1.8rem; font-weight: bold; border-radius: 4px; }
+
+        section { padding: 4rem 8%; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 0.5rem; }
+        .section-divider { width: 60px; height: 3px; background-color: var(--accent-gold); margin: 0 auto 3rem auto; }
+
+        .about-container { display: flex; flex-wrap: wrap; align-items: center; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+        .about-image { flex: 1 1 280px; text-align: center; }
+        .about-image img { width: 100%; max-width: 300px; height: 360px; object-fit: cover; object-position: top center; border-radius: 6px; border: 4px solid var(--accent-gold); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .about-text { flex: 2 1 450px; }
+        .about-text h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+        .credentials-list { list-style: none; margin-top: 1.5rem; }
+        .credentials-list li { margin-bottom: 0.75rem; padding-left: 1.6rem; position: relative; font-weight: 500; color: var(--primary-navy); }
+        .credentials-list li::before { content: "⚖"; position: absolute; left: 0; color: var(--accent-gold); }
+
+        .practice-areas { background-color: var(--light-bg); }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; max-width: 1100px; margin: 0 auto; }
+        .card { background-color: var(--white); padding: 2rem; border-radius: 6px; border-top: 4px solid var(--primary-navy); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .contact-container { display: flex; flex-wrap: wrap; gap: 3rem; max-width: 1100px; margin: 0 auto; }
+        .contact-info, .contact-form { flex: 1 1 350px; }
+        .info-item { margin-bottom: 1.5rem; }
+        .info-item h4 { color: var(--primary-navy); font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .info-item p { color: var(--text-muted); }
+        .phone-link { display: block; color: var(--primary-navy); font-weight: bold; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .whatsapp-btn { display: inline-block; margin-top: 0.5rem; background-color: var(--whatsapp-green); color: var(--white); padding: 0.55rem 1.2rem; border-radius: 4px; font-size: 0.9rem; font-weight: bold; }
+
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        input, textarea { width: 100%; padding: 0.85rem; border: 1px solid #cccccc; border-radius: 4px; font-family: inherit; }
+        button[type="submit"] { background-color: var(--primary-navy); color: var(--white); border: none; padding: 0.9rem; font-size: 1rem; font-weight: bold; border-radius: 4px; cursor: pointer; }
+
+        .disclaimer { background-color: #f1f1f1; padding: 1.5rem 8%; font-size: 0.82rem; color: #666666; text-align: center; border-top: 1px solid #dddddd; }
+        footer { background-color: var(--primary-navy); color: var(--white); text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 0.8rem; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 3.5rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ADV. ADARSH KUMAR PANDEY</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#practice">Practice Areas</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Advocate Adarsh Kumar Pandey</h1>
+        <div class="hindi-name">आदर्श कुमार पाण्डेय (एडवोकेट)</div>
+        <div class="subtitle">Former General Secretary, Bar Association Hardoi | Former Chief Legal Aid Defense Counsel</div>
+        <p>Dedicated legal representation and counsel before the District & Sessions Court, Hardoi, Revenue Courts, and Tribunals with integrity and diligence.</p>
+        <div class="hero-buttons">
+            <a href="tel:+919415567706" class="btn">Call: +91 94155 67706</a>
+            <a href="#contact" class="btn-outline">Chamber & Contact</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About the Advocate</h2>
+        <div class="section-divider"></div>
+        <div class="about-container">
+
+            <!-- ===== फोटो लगाने की जगह (यहाँ देखें) ===== -->
+            <div class="about-image">
+                <img src="adarsh-pandey.png" alt="Advocate Adarsh Kumar Pandey">
+            </div>
+            <!-- ========================================== -->
+
+            <div class="about-text">
+                <h3>Leadership, Integrity & Client Advocacy</h3>
+                <p>Advocate <strong>Adarsh Kumar Pandey</strong> is a respected legal practitioner at the District & Sessions Court, Hardoi, Uttar Pradesh. Having served as the <strong>Former General Secretary of the Bar Association, Hardoi</strong> and <strong>Former Chief Legal Aid Defense Counsel</strong>, he brings extensive courtroom experience and deep dedication to justice.</p>
+                <p>He provides clear, practical, and result-oriented legal representation to individuals, families, and organizations across Hardoi district.</p>
+                <ul class="credentials-list">
+                    <li><strong>Former General Secretary (पूर्व महामंत्री):</strong> Bar Association, Hardoi</li>
+                    <li><strong>Former Chief Legal Aid Defense Counsel:</strong> District Legal Services Authority, Hardoi</li>
+                    <li><strong>Practicing Court:</strong> District & Sessions Court, Hardoi, Uttar Pradesh</li>
+                    <li><strong>Languages:</strong> Hindi & English</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="practice" class="practice-areas">
+        <h2 class="section-title">Areas of Practice</h2>
+        <div class="section-divider"></div>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Criminal Defense</h3>
+                <p>Extensive experience in bail applications (Anticipatory & Regular), criminal trials, sessions cases, and magistrate court proceedings.</p>
+            </div>
+            <div class="card">
+                <h3>Civil Litigation</h3>
+                <p>Representation in property disputes, injunctions, recovery suits, contract enforcement, and succession matters before Civil Courts.</p>
+            </div>
+            <div class="card">
+                <h3>Revenue & Land Matters</h3>
+                <p>Mutation (Dakhil-Kharij), land demarcation, agricultural land disputes, and appeals before Tehsildar, SDM, and Commissioner Courts.</p>
+            </div>
+            <div class="card">
+                <h3>Family & Matrimonial Law</h3>
+                <p>Mutual consent and contested divorce, maintenance proceedings (Section 125 CrPC / BNSS), child custody, and domestic disputes.</p>
+            </div>
+            <div class="card">
+                <h3>Property & Documentation</h3>
+                <p>Drafting and registration of Sale Deeds, Gift Deeds, Wills, Power of Attorney, Lease Agreements, and legal title verification.</p>
+            </div>
+            <div class="card">
+                <h3>Motor Accident & Consumer</h3>
